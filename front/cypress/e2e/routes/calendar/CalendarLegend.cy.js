@@ -122,4 +122,30 @@ describe('Calendar - legend and event card', () => {
     cy.get('.rbc-toolbar-label').trigger('mouseover');
     cy.get('[data-cy=calendar-event-details]').should('not.exist');
   });
+
+  it('says in the day view where each event comes from, or gives each calendar a column', () => {
+    cy.contains('.rbc-toolbar button', Cypress.env('i18n').calendar.day).click();
+    cy.contains('.rbc-event', 'Dentist')
+      .should('contain', 'Family')
+      .and('contain', 'Main street')
+      .i18n('calendar.legend.me')
+      .i18n('calendar.dayView.inProgress');
+    cy.contains('.rbc-event', 'Board meeting').should('contain', 'Pepper');
+    cy.get('.rbc-row-resource').should('not.exist');
+
+    cy.get('[data-cy=calendar-legend-day-columns]').click();
+    cy.get('.rbc-row-resource')
+      .should('have.length', 2)
+      .and('contain', 'Family')
+      .and('contain', 'Personal');
+    // the column says the calendar: the event no longer repeats it
+    cy.contains('.rbc-event', 'Dentist').should('not.contain', 'Family');
+
+    // remembered, and only offered in the day view
+    cy.reload();
+    cy.get('.rbc-row-resource').should('have.length', 2);
+    cy.contains('.rbc-toolbar button', Cypress.env('i18n').calendar.week).click();
+    cy.get('[data-cy=calendar-legend-day-columns]').should('not.exist');
+    cy.get('.rbc-row-resource').should('not.exist');
+  });
 });

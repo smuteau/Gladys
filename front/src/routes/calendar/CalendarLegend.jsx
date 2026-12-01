@@ -21,7 +21,9 @@ const CalendarLegend = ({
   eventCounts,
   onToggle,
   onShowOnly,
-  onShowAll
+  onShowAll,
+  dayColumns,
+  onDayColumnsChange
 }) => {
   const groups = [];
   calendars.forEach(calendar => {
@@ -122,6 +124,21 @@ const CalendarLegend = ({
           )}
         </span>
       </div>
+      {/* the day view only: one column per calendar */}
+      {dayColumns !== null && (
+        <label class={cx('custom-switch', style.legendSwitch)} data-cy="calendar-legend-day-columns">
+          <input
+            type="checkbox"
+            class="custom-switch-input"
+            checked={dayColumns}
+            onChange={e => onDayColumnsChange(e.target.checked)}
+          />
+          <span class="custom-switch-indicator" />
+          <span class="custom-switch-description">
+            <Text id="calendar.legend.dayColumns" />
+          </span>
+        </label>
+      )}
     </nav>
   );
 };
